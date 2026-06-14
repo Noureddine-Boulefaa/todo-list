@@ -1,0 +1,182 @@
+/* src/style.css */
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background-color: #f3f4f6;
+    color: #1f2937;
+    direction: ltr; /* Ensure full LTR structure */
+}
+
+#app-container {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#sidebar {
+    width: 250px;
+    background-color: #1e293b;
+    color: white;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+#projects-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#projects-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#projects-list li:hover {
+    background-color: #334155;
+}
+
+#main-content {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+#todos-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Custom Todo Cards Stylesheets */
+.todo-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    border-radius: 8px;
+    border-left: 5px solid #e5e7eb;
+    background-color: white;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    transition: all 0.2s;
+}
+
+.todo-card.priority-high {
+    background-color: #fef2f2;
+    border-left-color: #ef4444;
+    color: #991b1b;
+}
+
+.todo-card.priority-medium {
+    background-color: #fffbeb;
+    border-left-color: #f59e0b;
+    color: #92400e;
+}
+
+.todo-card.priority-low {
+    background-color: #f0fdf4;
+    border-left-color: #22c55e;
+    color: #166534;
+}
+
+/* Rule Override: Strikethrough and Light Gray for completed items */
+.todo-card.completed {
+    background-color: #e5e7eb !important;
+    border-left-color: #9ca3af !important;
+    color: #9ca3af !important;
+    text-decoration: line-through;
+    opacity: 0.75;
+}
+
+#open-add-todo-modal {
+    margin-top: 20px;
+    background-color: #059669;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    width: fit-content;
+}
+
+/* --- Modal Window Stylesheets --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 25px;
+    border-radius: 8px;
+    width: 400px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    color: #1e293b;
+}
+
+#todo-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#todo-form label {
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: #4b5563;
+}
+
+#todo-form input, #todo-form textarea, #todo-form select {
+    padding: 8px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    font-family: sans-serif;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+#close-modal-btn {
+    background-color: #9ca3af;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#save-todo-btn {
+    background-color: #059669;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
